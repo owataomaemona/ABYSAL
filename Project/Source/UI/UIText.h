@@ -2,12 +2,21 @@
 #include "DxLib.h"
 
 #define UI_TEXT_LENGTH_MAX (256)
+enum UIType
+{
+	UI_NONE,
+	SCORE,
+	CLEAR_SCORE,
+	ALL_STAGE_CLEAR_SCORE,
+	UI_MAX,
+};
 
 struct UITextData
 {
 	bool active;
 	VECTOR pos;
 	char text[UI_TEXT_LENGTH_MAX];
+	UIType type;
 };
 
 // ä÷êî
@@ -19,7 +28,7 @@ void DrawUIText();
 void FinUIText();
 
 // UITextÇê∂ê¨
-UITextData* CreateUIText(float posX, float posY, const char* text);
+UITextData* CreateUIText(float posX, float posY, const char* text, UIType type);
 
 // éwíËÇµÇΩUITextÇ…ï∂éöóÒÇê›íË
 void SetUIText(UITextData* uiText, const char* text);

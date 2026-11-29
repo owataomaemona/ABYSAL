@@ -6,7 +6,8 @@
 #include "../../Collision/Collision.h"
 #include "../../Camera/Camera.h"
 #include "../../Animation/Effect.h"
-
+#include "../../Score/Score.h"
+#include "../../UI/UIText.h"
 
 // 背景のスピード
 #define BACK_GROUND_SPEED (-1.5f)
@@ -27,6 +28,9 @@ void InitPlayScene()
 
 	// カメラ初期化
 	InitCamera();
+
+	// スコア初期化
+	InitScore();
 }
 
 void LoadPlayScene()
@@ -51,6 +55,10 @@ void StartPlayScene()
 
 	// マップを開始
 	StartMap();
+
+	// 各UI生成
+	// スコア
+	CreateScoreUI(30.0f,60.0f);
 }
 
 void StepPlayScene()
@@ -66,6 +74,9 @@ void StepPlayScene()
 
 	// マップステップ
 	StepMap();
+
+	// UIステップ
+	StepUIText();
 }
 
 void UpdatePlayScene()
@@ -74,8 +85,13 @@ void UpdatePlayScene()
 	// プレイヤー更新
 	UpdatePlayer();
 
+	// UI更新
+	UpdateUIText();
 	// 当たり判定
 	CheckCollision();
+
+	// スコア更新
+	UpdateScore();
 }
 
 void DrawPlayScene()
@@ -94,6 +110,9 @@ void DrawPlayScene()
 
 	//// カメラ描画
 	//DrawCamera();
+
+	// UI描画
+	DrawUIText();
 }
 
 void FinPlayScene()
@@ -109,4 +128,7 @@ void FinPlayScene()
 
 	// エフェクト終了
 	FinEffectAnimation();
+
+	// UIリセット
+	ResetUIText();
 }
