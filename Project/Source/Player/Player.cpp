@@ -6,6 +6,7 @@
 #include "../Animation/Effect.h"
 #include "../Map/Map/MapChip.h"
 #include "../Map/Map/MapManager.h"
+#include "../Score/Score.h"
 
 // アニメーション用パラメーター
 struct PlayerAnimationParam
@@ -30,6 +31,9 @@ const PlayerAnimationParam PLAYER_ANIM_PARAM[PLAYER_ANIM_MAX] =
 #define PLAYER_DEFAULT_POS_Y (2000.0f)
 #define PLAYER_MOVE_SPEED (2.0f)
 #define PLAYER_LIFE (4)
+
+// ギリギリ判定スコア
+#define PLAYER_GRAZE_SCORE (200)
 
 // プレイヤーダッシュ関連
 #define PLAYER_DASH_SPEED (12.0f)
@@ -438,6 +442,10 @@ void GrazePlayerHitEnemy(PlayerData* player)
 		// 体力回復
 		g_PlayerData.life++;
 
+		// スコアの加算
+		int score = GetScore() + PLAYER_GRAZE_SCORE;
+		SetScore(score);
+
 		// プレイヤーの中心座標を計算
 		float centerX = player->pos.x + PLAYER_WIDTH / 2;
 		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
@@ -450,6 +458,10 @@ void GrazePlayerHitEnemy(PlayerData* player)
 	}
 	else
 	{
+		// スコアの加算
+		int score = GetScore() + PLAYER_GRAZE_SCORE;
+		SetScore(score);
+
 		// プレイヤーの中心座標を計算
 		float centerX = player->pos.x + PLAYER_WIDTH / 2;
 		float centerY = player->pos.y + PLAYER_HEIGHT / 2;

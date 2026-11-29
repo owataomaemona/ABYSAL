@@ -106,4 +106,5 @@ void SeaUrchinHitPlayer(SeaUrchinData* seaUrchin)
 {
 	seaUrchin->isEnemyGraze = true;
 	seaUrchin->isNowGraze = false;
+
 }
