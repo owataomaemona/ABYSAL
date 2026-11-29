@@ -3,8 +3,8 @@
 #include "FPS/FPS.h"
 #include "Input/Input.h"
 #include "Scene/SceneManager.h"
-//#include "UI/UIImage.h"
-//#include "UI/UIText.h"
+#include "UI/UIText.h"
+#include "UI/UIImage.h"
 //#include "Sound/SoundManager.h"
 
 // プログラムは WinMain から始まります
@@ -33,12 +33,12 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_  HINSTANCE hPrevInstance, 
 	// 入力システムを初期化
 	InitInput();
 
-	//// UIはどこでも使うのでゲーム起動時に初期化、ロード
+	// UIはどこでも使うのでゲーム起動時に初期化、ロード
 	//InitUIImage();
-	//InitUIText();
+	/*InitUIText();*/
 
 	//LoadUIImage();
-	//LoadUIText();
+	/*LoadUIText();*/
 
 	//// サウンドもどこでも使うのでゲーム起動時にロード
 	//LoadBGM();
@@ -84,9 +84,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_  HINSTANCE hPrevInstance, 
 	// 入力システムの終了
 	FinInput();
 
-	//// UI終了
+	// UI終了
 	//FinUIImage();
-	//FinUIText();
+	/*FinUIText();*/
 
 	//// サウンド終了
 	//FinBGM();

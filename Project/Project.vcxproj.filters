@@ -52,6 +52,12 @@
     <Filter Include="Source\BossEnemy\FirstBoss">
       <UniqueIdentifier>{c7a6a36e-87ea-4948-b06f-1f844d7fc46c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Score">
+      <UniqueIdentifier>{19234f98-91db-432b-a115-57b50a73bcb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI">
+      <UniqueIdentifier>{fa94989a-0235-4c6a-bebe-706b960a0b80}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -116,6 +122,15 @@
     </ClCompile>
     <ClCompile Include="Source\Map\Enemy\EnemyManager.cpp">
       <Filter>Source\Map\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Score\Score.cpp">
+      <Filter>Source\Score</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\UIText.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\UIImage.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +202,15 @@
     </ClInclude>
     <ClInclude Include="Source\Map\Enemy\EnemyManager.h">
       <Filter>Source\Map\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Score\Score.h">
+      <Filter>Source\Score</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\UIText.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\UIImage.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
