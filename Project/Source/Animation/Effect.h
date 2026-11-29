@@ -8,6 +8,7 @@ enum EffectType
 	EFFECT_TEACH_Z,
 	EFFECT_TEACH_V,
 	EFFECT_TEACH_ENEMY,
+	EFFECT_SCORE_200,
 	EFFECT_MAX,
 	EFFECT_NONE = -1
 };
@@ -42,6 +43,7 @@ const EffectAnimationParam EFFECT_ANIM_PARAM[EFFECT_MAX] =
 	12,35,300,156, // TEACH_Z
 	12,83,300,156, // TEACH_V
 	12,54,300,156, // TEACH_ENEMY
+	6,15,90,141,   // EFFECT_SCORE_200
 };
 
 void InitEffectAnimation();

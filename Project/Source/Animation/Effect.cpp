@@ -32,6 +32,7 @@ void LoadEffectAnimation()
 	g_EffectHandle[EFFECT_TEACH_Z] = LoadGraph("Data/Effect/ChatAnim(1).png");
 	g_EffectHandle[EFFECT_TEACH_V] = LoadGraph("Data/Effect/ChatAnim(2).png");
 	g_EffectHandle[EFFECT_TEACH_ENEMY] = LoadGraph("Data/Effect/ChatAnim(3).png");
+	g_EffectHandle[EFFECT_SCORE_200] = LoadGraph("Data/Effect/+200.png");
 }
 
 void StepEffectAnimation()

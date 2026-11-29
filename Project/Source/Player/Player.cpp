@@ -470,7 +470,12 @@ void GrazePlayerHitEnemy(PlayerData* player)
 		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_NICE].width;
 		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_NICE].height;
 
+		// スコアはプレイヤーの右斜め上にでるようにする
+		float scoreEffectX = centerX + EFFECT_ANIM_PARAM[EFFECT_SCORE_200].width;
+		float scoreEffectY = centerY - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].height;
+
 		StartEffectAnimation(EFFECT_NICE, effectX, effectY);
+		StartEffectAnimation(EFFECT_SCORE_200, scoreEffectX, scoreEffectY);
 	}
 
 }
