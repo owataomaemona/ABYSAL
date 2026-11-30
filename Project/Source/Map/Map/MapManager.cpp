@@ -400,6 +400,7 @@ void CheckSeaUrchinPlayer()
 						mapChipData.seaUrchin->isNowGraze = false;
 						mapChipData.seaUrchin->isEnemyGraze = true;
 						GrazePlayerHitEnemy(player);
+						GrazeSeaUrchinHitPlayer(mapChipData.seaUrchin);
 					}
 				}
 			}

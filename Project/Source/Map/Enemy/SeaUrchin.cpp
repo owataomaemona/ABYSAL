@@ -106,5 +106,9 @@ void SeaUrchinHitPlayer(SeaUrchinData* seaUrchin)
 {
 	seaUrchin->isEnemyGraze = true;
 	seaUrchin->isNowGraze = false;
+}
 
+void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin)
+{
+	StartEffectAnimation(EFFECT_ENEMY_1, seaUrchin->pos.x,seaUrchin->pos.y);
 }

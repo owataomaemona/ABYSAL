@@ -32,3 +32,5 @@ SeaUrchinData* GetSeaUrchin();
 
 // 当たり判定
 void SeaUrchinHitPlayer(SeaUrchinData* seaUrchin);
+// ギリギリ判定
+void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin);

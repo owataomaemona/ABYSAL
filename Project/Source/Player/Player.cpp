@@ -446,47 +446,49 @@ void PlayerHitEnemy()
 
 void GrazePlayerHitEnemy(PlayerData* player)
 {
-	if (g_PlayerData.life <= 2)
+	if (g_PlayerData.isDash)
 	{
-		// 体力回復
-		g_PlayerData.life++;
+		if (g_PlayerData.life <= 2)
+		{
+			// 体力回復
+			g_PlayerData.life++;
 
-		// スコアの加算
-		int score = GetScore() + PLAYER_GRAZE_SCORE;
-		SetScore(score);
+			// スコアの加算
+			int score = GetScore() + PLAYER_GRAZE_SCORE;
+			SetScore(score);
 
-		// プレイヤーの中心座標を計算
-		float centerX = player->pos.x + PLAYER_WIDTH / 2;
-		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
+			// プレイヤーの中心座標を計算
+			float centerX = player->pos.x + PLAYER_WIDTH / 2;
+			float centerY = player->pos.y + PLAYER_HEIGHT / 2;
 
-		// プレイヤーの左斜め上に出るようにする
-		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
-		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
+			// プレイヤーの左斜め上に出るようにする
+			float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
+			float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
 
-		StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
+			StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
+		}
+		else
+		{
+			// スコアの加算
+			int score = GetScore() + PLAYER_GRAZE_SCORE;
+			SetScore(score);
+
+			// プレイヤーの中心座標を計算
+			float centerX = player->pos.x + PLAYER_WIDTH / 2;
+			float centerY = player->pos.y + PLAYER_HEIGHT / 2;
+
+			// プレイヤーの左斜め上に出るようにする
+			float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
+			float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
+
+			// スコアはプレイヤーの右斜め上にでるようにする
+			float scoreEffectX = centerX - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].width;
+			float scoreEffectY = centerY - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].height / 1.5f;
+
+			StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
+			StartEffectAnimation(EFFECT_SCORE_200, scoreEffectX, scoreEffectY);
+		}
 	}
-	else
-	{
-		// スコアの加算
-		int score = GetScore() + PLAYER_GRAZE_SCORE;
-		SetScore(score);
-
-		// プレイヤーの中心座標を計算
-		float centerX = player->pos.x + PLAYER_WIDTH / 2;
-		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
-
-		// プレイヤーの左斜め上に出るようにする
-		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
-		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
-
-		// スコアはプレイヤーの右斜め上にでるようにする
-		float scoreEffectX = centerX + EFFECT_ANIM_PARAM[EFFECT_SCORE_200].width;
-		float scoreEffectY = centerY - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].height;
-
-		StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
-		StartEffectAnimation(EFFECT_SCORE_200, scoreEffectX, scoreEffectY);
-	}
-
 }
 
 void PlayerFlash()
