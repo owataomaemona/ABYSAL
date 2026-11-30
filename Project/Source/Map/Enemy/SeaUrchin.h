@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "../Map/MapParameter.h"
+#include "../../Player/Player.h"
 
 #define SEA_URCHIN_WIDTH  (92.0f)
 #define SEA_URCHIN_HEIGHT (66.0f)
@@ -33,4 +34,4 @@ SeaUrchinData* GetSeaUrchin();
 // 当たり判定
 void SeaUrchinHitPlayer(SeaUrchinData* seaUrchin);
 // ギリギリ判定
-void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin);
+void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin, PlayerData* player);

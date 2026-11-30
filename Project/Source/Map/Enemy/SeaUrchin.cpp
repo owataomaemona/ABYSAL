@@ -2,6 +2,7 @@
 #include "../Enemy/SeaUrchin.h"
 #include "../../Camera/Camera.h"
 #include "../../Animation/Effect.h"
+#include "../../Player/Player.h"
 
 SeaUrchinData g_SeaUrchins[BLOCK_MAX] = { 0 };
 int g_SeaUrchinhandle[BLOCK_TYPE_MAX] = { 0 };
@@ -108,7 +109,7 @@ void SeaUrchinHitPlayer(SeaUrchinData* seaUrchin)
 	seaUrchin->isNowGraze = false;
 }
 
-void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin)
+void GrazeSeaUrchinHitPlayer(SeaUrchinData* seaUrchin, PlayerData* player)
 {
-	StartEffectAnimation(EFFECT_ENEMY_1, seaUrchin->pos.x,seaUrchin->pos.y);
+	StartEffectAnimation(EFFECT_ENEMY_1, seaUrchin->pos.x, seaUrchin->pos.y);
 }

@@ -392,7 +392,10 @@ void CheckSeaUrchinPlayer()
 						seaUrchinCenterX, seaUrchinCenterY, SEA_URCHIN_RADIUS))
 					{
 						// この当たり判定内にいるときにisNowGrazeがtrueになる
-						mapChipData.seaUrchin->isNowGraze = true;
+						if (player->isDash)
+						{
+							mapChipData.seaUrchin->isNowGraze = true;
+						}
 					}
 					// isNowGrazeから離れたとき
 					else if (mapChipData.seaUrchin->isNowGraze)
@@ -400,7 +403,7 @@ void CheckSeaUrchinPlayer()
 						mapChipData.seaUrchin->isNowGraze = false;
 						mapChipData.seaUrchin->isEnemyGraze = true;
 						GrazePlayerHitEnemy(player);
-						GrazeSeaUrchinHitPlayer(mapChipData.seaUrchin);
+						GrazeSeaUrchinHitPlayer(mapChipData.seaUrchin,player);
 					}
 				}
 			}

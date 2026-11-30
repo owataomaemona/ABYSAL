@@ -104,9 +104,22 @@ void UpdatePlayScene()
 	PlayerData* player = GetPlayer();
 	for (int i = 0; i < MAX_HEART_UI; i++)
 	{
-		if (i >= player->life)
+		if (i < player->life)
 		{
-			DeleteUIImage(g_HeartUI[i]);
+			// 回復時
+			if (g_HeartUI[i] == nullptr)
+			{
+				g_HeartUI[i] = CreateUIImage(UI_IMAGE_HEART, 40.0f + (40.0f * i), 800.0f);
+			}
+		}
+		else
+		{
+			// ダメージ時
+			if (g_HeartUI[i] != nullptr)
+			{
+				DeleteUIImage(g_HeartUI[i]);
+				g_HeartUI[i] = nullptr;
+			}
 		}
 	}
 
