@@ -30,7 +30,7 @@ const PlayerAnimationParam PLAYER_ANIM_PARAM[PLAYER_ANIM_MAX] =
 #define PLAYER_DEFAULT_POS_X (100.0f)
 #define PLAYER_DEFAULT_POS_Y (2000.0f)
 #define PLAYER_MOVE_SPEED (2.0f)
-#define PLAYER_LIFE (4)
+#define PLAYER_LIFE (3)
 
 // ギリギリ判定スコア
 #define PLAYER_GRAZE_SCORE (200)

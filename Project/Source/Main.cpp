@@ -34,10 +34,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_  HINSTANCE hPrevInstance, 
 	InitInput();
 
 	// UIはどこでも使うのでゲーム起動時に初期化、ロード
-	//InitUIImage();
+	InitUIImage();
 	InitUIText();
 
-	//LoadUIImage();
+	LoadUIImage();
 	LoadUIText();
 
 	//// サウンドもどこでも使うのでゲーム起動時にロード
@@ -85,7 +85,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_  HINSTANCE hPrevInstance, 
 	FinInput();
 
 	// UI終了
-	//FinUIImage();
+	FinUIImage();
 	FinUIText();
 
 	//// サウンド終了

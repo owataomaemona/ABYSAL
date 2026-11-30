@@ -8,9 +8,11 @@
 #include "../../Animation/Effect.h"
 #include "../../Score/Score.h"
 #include "../../UI/UIText.h"
+#include "../../UI/UIImage.h"
 
-// 背景のスピード
-#define BACK_GROUND_SPEED (-1.5f)
+// ハートUI管理用
+#define MAX_HEART_UI (3)
+UIImageData* g_HeartUI[MAX_HEART_UI] = { 0 };
 
 void InitPlayScene()
 {
@@ -56,7 +58,13 @@ void StartPlayScene()
 	// マップを開始
 	StartMap();
 
+
 	// 各UI生成
+	for (int i = 0; i < MAX_HEART_UI; i++)
+	{
+		g_HeartUI[i] = CreateUIImage(UI_IMAGE_HEART, 40.0f + (40.0f * i), 800.0f);
+	}
+
 	// スコア
 	CreateScoreUI(30.0f,60.0f);
 }
@@ -76,6 +84,7 @@ void StepPlayScene()
 	StepMap();
 
 	// UIステップ
+	StepUIImage();
 	StepUIText();
 }
 
@@ -85,10 +94,21 @@ void UpdatePlayScene()
 	// プレイヤー更新
 	UpdatePlayer();
 
-	// UI更新
-	UpdateUIText();
 	// 当たり判定
 	CheckCollision();
+
+	// UI更新
+	UpdateUIImage();
+	UpdateUIText();
+
+	PlayerData* player = GetPlayer();
+	for (int i = 0; i < MAX_HEART_UI; i++)
+	{
+		if (i >= player->life)
+		{
+			DeleteUIImage(g_HeartUI[i]);
+		}
+	}
 
 	// スコア更新
 	UpdateScore();
@@ -112,6 +132,7 @@ void DrawPlayScene()
 	//DrawCamera();
 
 	// UI描画
+	DrawUIImage();
 	DrawUIText();
 }
 
@@ -130,5 +151,12 @@ void FinPlayScene()
 	FinEffectAnimation();
 
 	// UIリセット
+	ResetUIImage();
 	ResetUIText();
+
+	// ポインタ配列もクリア
+	for (int i = 0; i < MAX_HEART_UI; i++)
+	{
+		g_HeartUI[i] = nullptr;
+	}
 }
