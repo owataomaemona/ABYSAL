@@ -216,15 +216,18 @@ void UpdatePlayer()
 	{
 		g_PlayerData.dashTimer--; // タイマーを減らす
 
-		// 上下のダッシュ中は重力を0にする
-		g_PlayerData.move.y = 0.0f;
-
 		if (g_PlayerData.isDashUp)
 		{
+			// 上下のダッシュ中は重力を0にする
+			g_PlayerData.move.y = 0.0f;
+
 			g_PlayerData.move.y -= PLAYER_DASH_SPEED_Y;
 		}
 		if (g_PlayerData.isDashDown) // elseにしない
 		{
+			// 上下のダッシュ中は重力を0にする
+			g_PlayerData.move.y = 0.0f;
+
 			g_PlayerData.move.y += PLAYER_DASH_SPEED_Y; // 重力がかかってる状態だと効かない(急降下に便利)
 		}
 
@@ -232,10 +235,16 @@ void UpdatePlayer()
 		{
 			if (g_PlayerData.isTurn) // 向きの判定
 			{
+				// 上下のダッシュ中は重力を0にする
+				g_PlayerData.move.y = 0.0f;
+
 				g_PlayerData.pos.x -= PLAYER_DASH_SPEED;
 			}
 			else
 			{
+				// 上下のダッシュ中は重力を0にする
+				g_PlayerData.move.y = 0.0f;
+
 				g_PlayerData.pos.x += PLAYER_DASH_SPEED;
 			}
 		}
@@ -451,10 +460,10 @@ void GrazePlayerHitEnemy(PlayerData* player)
 		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
 
 		// プレイヤーの左斜め上に出るようにする
-		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_NICE].width;
-		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_NICE].height;
+		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
+		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
 
-		StartEffectAnimation(EFFECT_NICE, effectX, effectY);
+		StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
 	}
 	else
 	{
@@ -467,14 +476,14 @@ void GrazePlayerHitEnemy(PlayerData* player)
 		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
 
 		// プレイヤーの左斜め上に出るようにする
-		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_NICE].width;
-		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_NICE].height;
+		float effectX = centerX - EFFECT_ANIM_PARAM[EFFECT_AVOID].width;
+		float effectY = centerY - EFFECT_ANIM_PARAM[EFFECT_AVOID].height;
 
 		// スコアはプレイヤーの右斜め上にでるようにする
 		float scoreEffectX = centerX + EFFECT_ANIM_PARAM[EFFECT_SCORE_200].width;
 		float scoreEffectY = centerY - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].height;
 
-		StartEffectAnimation(EFFECT_NICE, effectX, effectY);
+		StartEffectAnimation(EFFECT_AVOID, effectX, effectY);
 		StartEffectAnimation(EFFECT_SCORE_200, scoreEffectX, scoreEffectY);
 	}
 
