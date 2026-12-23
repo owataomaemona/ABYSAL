@@ -456,6 +456,16 @@ void GrazePlayerHitEnemy(PlayerData* player)
 		int score = GetScore() + PLAYER_GRAZE_SCORE;
 		SetScore(score);
 
+		// プレイヤーの中心座標を計算
+		float centerX = player->pos.x + PLAYER_WIDTH / 2;
+		float centerY = player->pos.y + PLAYER_HEIGHT / 2;
+
+		// スコアはプレイヤーの右斜め上にでるようにする
+		float scoreEffectX = centerX - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].width;
+		float scoreEffectY = centerY - EFFECT_ANIM_PARAM[EFFECT_SCORE_200].height / 1.5f;
+
+		StartEffectAnimation(EFFECT_SCORE_200, scoreEffectX, scoreEffectY);
+
 	}
 	else
 	{
