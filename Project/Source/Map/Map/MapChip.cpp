@@ -10,11 +10,24 @@
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
+// ステージのカウント
+int LoadCount = 1;
 
 void LoadMapChipData() 
 {
+	char path1[32] = "Data/Map/Map";
+	char path2[32] = ".bin";
+
+	sprintf_s(path1, "%s%d%s", path1, LoadCount, path2);
+
+	// 変更
+	/*FILE* fp;
+	if (fopen_s(&fp, "Data/Map/Map.bin", "rb") != 0) return;*/
+
 	FILE* fp;
-	if (fopen_s(&fp, "Data/Map/Map.bin", "rb") != 0) return;
+	if (fopen_s(&fp, path1, "rb") != 0) return;
+
+	LoadCount++;
 
 	for (int i = 0; i < MAP_CHIP_Y_NUM; i++) 
 	{

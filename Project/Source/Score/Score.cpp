@@ -1,4 +1,4 @@
-#include "Score.h"
+﻿#include "Score.h"
 #include "../UI/UIText.h"
 #include <stdio.h>
 
@@ -6,24 +6,24 @@
 #define CLEAR_SCORE_STRING ("CLEAR SCORE %08d")
 #define ALL_STAGE_SCORE_STRING ("ALL STAGE TOTAL SCORE %08d")
 
-// ���݂̃X�R�A
+// 現在のスコア
 int g_Score = 0;
 
-// �X�V�O�̃X�R�A
+// 更新前のスコア
 int g_PrevScore = 0;
 
-// �S�X�e�[�W�̗݌v�X�R�A
+// 全ステージの累計スコア
 int g_TotalScore = 0;
 
-// �X�V�O�̗݌v�X�R�A
+// 更新前の累計スコア
 int g_PrevTotalScore = 0;
 
-// �\��UI
+// 表示UI
 UITextData* g_UIScore = nullptr;
 UITextData* g_UIClearScore = nullptr;
 UITextData* g_UITotalScore = nullptr;
 
-// �X�R�A������
+// スコア初期化
 void InitScore()
 {
 	g_Score = 0;
@@ -35,7 +35,7 @@ void InitScore()
 	g_UIClearScore = nullptr;
 	g_UITotalScore = nullptr;
 }
-// 1�X�e�[�W���̃X�R�A������
+// 1ステージ分のスコア初期化
 void InitStageScore()
 {
 	g_Score = 0;
@@ -46,12 +46,12 @@ void InitStageScore()
 	g_UITotalScore = nullptr;
 }
 
-// �X�R�A�X�V
-// �����蔻�菈�����G��|�������ǂ������肷��̂ŁA
-// �K�������蔻�������ŌĂ΂��悤�ɂ���
+// スコア更新
+// 当たり判定処理が敵を避けたかどうか判定するので、
+// 必ず当たり判定よりも後で呼ばれるようにする
 void UpdateScore()
 {
-	// �X�R�A���������������UI�Ή�����
+	// スコアが書き換わったらUI対応する
 	if (g_Score != g_PrevScore)
 	{
 		char text[256];
@@ -67,7 +67,7 @@ void UpdateScore()
 		}
 		g_PrevScore = g_Score;
 	}
-	// �S�X�e�[�W���v�X�R�A�������ς������UI���X�V����
+	// 全ステージ合計スコアが書き変わったらUIを更新する
 	if (g_TotalScore != g_PrevTotalScore) 
 	{
 		char text[256];
@@ -101,13 +101,13 @@ void CreateAllStageScoreUI(float posX, float posY)
 	g_UIScore = CreateUIText(posX, posY, text, ALL_STAGE_CLEAR_SCORE);
 }
 
-// �X�R�A�ݒ�
+// スコア設定
 void SetScore(int score)
 {
 	g_Score = score;
 }
 
-// �X�R�A�擾
+// スコア取得
 int GetScore()
 {
 	return g_Score;
